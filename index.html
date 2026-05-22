@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Despesas</title>
+    <style>
+        * {
+            margin:  0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Helvetica", sans-serif;
+        }
+
+        body {
+            background-color: rgb(64, 64, 85);
+        }
+
+        .main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #242323;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        header {
+            display: flex;
+            border: 2px solid rgb(255, 255, 255);
+            border-radius: 10px;
+            width: 400px;
+            justify-content: center;
+            align-items: center;
+            background-color: #333;
+            margin-bottom: 30px;
+        }
+
+        header ul {
+            display: flex;
+            list-style: none;
+            padding: 10px;
+        }
+
+        header ul li {
+            margin: 5px;
+            transition: all 0.6s ease;
+        }
+
+        header ul li a {
+            font-weight: bold;
+            text-decoration: none;
+            color: white; 
+        }
+
+        header ul li:hover{
+            transform: scale(1.06); /* Corrigido de 'scale' para 'transform: scale' para maior compatibilidade */
+        }
+
+        section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: white;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        section h2 {
+            margin: 10px;
+        }
+
+        section select, input {
+            margin: 5px;
+            padding: 5px;
+            border: #33333334 2px solid;
+            box-shadow: 0 0 4px rgba(128, 128, 128, 0.329);
+            border-radius: 5px;
+        }
+
+        .input-container {
+            margin: 10px 0px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-container button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #242323;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        .options{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div class="card">
+            <header>
+                <ul>
+                    <li><a href="base.html">Cadastro</a></li>
+                    <li><a href="base.html">Consulta</a></li>
+                </ul>
+            </header>
+
+            <section>
+                <h2>Registro de nova despesa</h2> 
+                
+                <form id="form-despesa">
+                    <div class="options">
+                        <select id="dia" required>
+                            <option value="">Dia</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                            <option value="13">13</option>
+                            <option value="14">14</option>
+                            <option value="15">15</option>
+                            <option value="16">16</option>
+                            <option value="17">17</option>
+                            <option value="18">18</option>
+                            <option value="19">19</option>
+                            <option value="20">20</option>
+                            <option value="21">21</option>
+                            <option value="22">22</option>
+                            <option value="23">23</option>
+                            <option value="24">24</option>
+                            <option value="25">25</option>
+                            <option value="26">26</option>
+                            <option value="27">27</option>
+                            <option value="28">28</option>
+                            <option value="29">29</option>
+                            <option value="30">30</option>
+                            <option value="31">31</option>
+                        </select>
+
+                        <select id="mes" required>
+                            <option value="">Mês</option>
+                            <option value="1">Janeiro</option>
+                            <option value="2">Fevereiro</option>
+                            <option value="3">Março</option>
+                            <option value="4">Abril</option>
+                            <option value="5">Maio</option>
+                            <option value="6">Junho</option>
+                            <option value="7">Julho</option>
+                            <option value="8">Agosto</option>
+                            <option value="9">Setembro</option>
+                            <option value="10">Outubro</option>
+                            <option value="11">Novembro</option>
+                            <option value="12">Dezembro</option>
+                        </select>
+
+                        <select id="ano" required>
+                            <option value="">Ano</option>
+                            <option value="2026">2026</option>
+                            <option value="2027">2027</option>
+                        </select>
+                    </div>
+                
+                    <div class="input-container">
+                        <div class="fields-group">
+                            <input type="text" id="descricao" placeholder="Descrição" size="70" required>
+                            <input type="number" id="valor" placeholder="Valor" step="0.01" required> 
+                            <select id="tipo" required>
+                                <option value="">Tipo</option>
+                                <option value="Alimentação">Alimentação</option>
+                                <option value="Lazer">Lazer</option>
+                                <option value="Transporte">Transporte</option>
+                                <option value="Saude">Saúde</option>
+                            </select>
+                        </div>
+
+                        <div class="btn-container">
+                            <button type="submit">Adicionar</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+
+  
+    <script>
+      
+        class Despesas {
+            constructor(ano, mes, dia, tipo, descricao, valor) {
+                this.ano = ano;
+                this.mes = mes;
+                this.dia = dia;
+                this.tipo = tipo;
+                this.descricao = descricao;
+                this.valor = parseFloat(valor).toFixed(2); 
+            }
+
+            mostrarDespesa() {
+                return `--- Resumo da Despesa ---\n` +
+                       `Data: ${this.dia}/${this.mes}/${this.ano}\n` +
+                       `Descrição: ${this.descricao}\n` +
+                       `Valor: R$ ${this.valor}\n` +
+                       `Tipo: ${this.tipo}`;
+            }
+        }
+
+        class Bd{
+            constructor(){
+                let id = localStorage.getItem('id')
+                if(id == null){
+                    localStorage.setItem('id', 0)
+                }
+            }
+        }
+
+        document.getElementById('form-despesa').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            cadastrarDespesa();
+        });
+
+        function cadastrarDespesa() {
+            let ano = document.getElementById("ano").value;
+            let mes = document.getElementById("mes").value;
+            let dia = document.getElementById("dia").value;
+            let tipo = document.getElementById("tipo").value;
+            let descricao = document.getElementById("descricao").value;
+            let valor = document.getElementById("valor").value;
+
+            let d = new Despesas(ano, mes, dia, tipo, descricao, valor);
+
+            console.log(d); 
+
+            alert(d.mostrarDespesa());
+            gravar(d)
+
+            document.getElementById('form-despesa').reset();
+        }
+
+        function gravar(d){
+            localStorage.setItem('Despesa', JSON.stringify(d))
+        }
+    </script>
+</body>
+</html>
